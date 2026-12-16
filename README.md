@@ -146,12 +146,17 @@ All routes except `POST /api/auth/login` need `Authorization: Bearer <token>`.
   unique index.
 - **Seed script** creates demo data only and is safe to re-run.
 
-## Deployment (planned)
+## Live deployment
 
-- Frontend → Vercel (`VITE_API_URL` points at the backend).
-- Backend → Render (env vars from the table above; `CLIENT_ORIGINS` includes
-  the Vercel URL so CORS passes).
-- Database → MongoDB Atlas; run `npm run seed` once against it.
+- Frontend: https://hims-hospital-management.onrender.com
+  (Render Static Site, root `client`, `VITE_API_URL` points at the backend)
+- Backend API: Render Web Service (root `server`; health check at
+  `/api/health`; `CLIENT_ORIGINS` includes the frontend URL so CORS passes)
+- Database: MongoDB Atlas (seeded once with demo users, doctors, beds and
+  patients via `npm run seed`)
+
+Note: both services are on free tiers, so the first request after a period
+of inactivity can take ~30–60 seconds while the backend wakes up.
 
 ---
 
