@@ -15,7 +15,7 @@ export default function Login({ onLogin }) {
     setLoading(true);
     try {
       const { data } = await api.post('/auth/login', { email, password });
-      localStorage.setItem('hims_token', data.token);
+      localStorage.removeItem('hims_token'); // JWT is in the httpOnly cookie now
       localStorage.setItem('hims_user', JSON.stringify(data.user));
       onLogin(data.user);
     } catch (err) {

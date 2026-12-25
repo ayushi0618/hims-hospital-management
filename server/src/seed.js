@@ -13,6 +13,12 @@ const { generateUHID } = require('./utils/uhid');
 
 // Demo data only — safe to re-run. Clears the collections it seeds.
 // Run: npm run seed
+// WARNING: creates demo accounts with well-known passwords (admin123 etc.).
+// NEVER run against a real/production database — guarded below.
+if (process.env.NODE_ENV === 'production') {
+  console.error('Refusing to seed demo data in production (NODE_ENV=production).');
+  process.exit(1);
+}
 async function seed() {
   await connectDB();
   await Promise.all([

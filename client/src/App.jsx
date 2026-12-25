@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import api from './api.js';
 import Login from './pages/Login.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import Patients from './pages/Patients.jsx';
@@ -34,7 +35,8 @@ export default function App() {
 
   if (!user) return <Login onLogin={setUser} />;
 
-  function logout() {
+  async function logout() {
+    try { await api.post('/auth/logout'); } catch { /* cookie may be gone */ }
     localStorage.removeItem('hims_token');
     localStorage.removeItem('hims_user');
     setUser(null);

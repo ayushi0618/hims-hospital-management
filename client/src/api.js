@@ -4,12 +4,17 @@ import axios from 'axios';
 // e.g. https://hims-api.onrender.com/api
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+  withCredentials: true, // Batch 2: JWT in httpOnly cookie
 });
 
-// Attach the JWT (saved at login) to every request.
+// One-time upgrade: pre-Batch-2 localStorage token sent once as Bearer
+// (server /me sets the cookie), then purged.
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('hims_token');
-  if (token) config.headers.Authorization = `Bearer ${token}`;
+  const legacy = localStorage.getItem('hims_token');
+  if (legacy) {
+    config.headers.Authorization = `Bearer ${legacy}`;
+    localStorage.removeItem('hims_token');
+  }
   return config;
 });
 
